@@ -10,6 +10,12 @@ meta_time_out=30.0
 # predicted_sql_path='../sql_result/predict_mini_dev_gpt-4-32k_cot_PostgreSQL.json' # Replace with your predict sql json path
 # predicted_sql_path='../sql_result/predict_mini_dev_gpt-4-32k_cot_MySQL.json' # Replace with your predict sql json path
 
+# predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run01/predict_mini_dev_Qwen3-8B_SQLite.json'
+# predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run02/predict_mini_dev_Qwen3-8B_SQLite.json'
+# predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run03/predict_mini_dev_Qwen3-8B_SQLite.json'
+predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run04/predict_mini_dev_Qwen3-8B_SQLite.json'
+# predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run05/predict_mini_dev_Qwen3-8B_SQLite.json'
+
 sql_dialect="SQLite" # ONLY Modify this
 # sql_dialect="PostgreSQL" # ONLY Modify this
 # sql_dialect="MySQL" # ONLY Modify this
@@ -20,6 +26,7 @@ sql_dialect="SQLite" # ONLY Modify this
 prediction_dir=$(dirname -- "$predicted_sql_path")
 experiment_name=$(basename -- "$(realpath -m -- "$prediction_dir")")
 output_log_path="./eval_result/${experiment_name}.txt"
+mkdir -p -- "$(dirname -- "$output_log_path")"
 
 case $sql_dialect in
   "SQLite")
@@ -60,12 +67,12 @@ python3 -u ./evaluation/evaluation_ex.py --db_root_path ${db_root_path} --predic
 
 # echo "starting to compare with knowledge for R-VES, sql_dialect: ${sql_dialect}"
 # python3 -u ./evaluation_ves.py --db_root_path ${db_root_path} --predicted_sql_path "$predicted_sql_path"  \
-python3 -u ./evaluation/evaluation_ves.py --db_root_path ${db_root_path} --predicted_sql_path "$predicted_sql_path"  \
---ground_truth_path ${ground_truth_path} --num_cpus ${num_cpus}  --output_log_path "$output_log_path" \
---diff_json_path ${diff_json_path} --meta_time_out ${meta_time_out}  --sql_dialect ${sql_dialect}
+# python3 -u ./evaluation/evaluation_ves.py --db_root_path ${db_root_path} --predicted_sql_path "$predicted_sql_path"  \
+# --ground_truth_path ${ground_truth_path} --num_cpus ${num_cpus}  --output_log_path "$output_log_path" \
+# --diff_json_path ${diff_json_path} --meta_time_out ${meta_time_out}  --sql_dialect ${sql_dialect}
 
 
 # echo "starting to compare with knowledge for soft-f1, sql_dialect: ${sql_dialect}"
-python3 -u ./evaluation/evaluation_f1.py --db_root_path ${db_root_path} --predicted_sql_path "$predicted_sql_path"  \
---ground_truth_path ${ground_truth_path} --num_cpus ${num_cpus}  --output_log_path "$output_log_path" \
---diff_json_path ${diff_json_path} --meta_time_out ${meta_time_out}   --sql_dialect ${sql_dialect}
+# python3 -u ./evaluation/evaluation_f1.py --db_root_path ${db_root_path} --predicted_sql_path "$predicted_sql_path"  \
+# --ground_truth_path ${ground_truth_path} --num_cpus ${num_cpus}  --output_log_path "$output_log_path" \
+# --diff_json_path ${diff_json_path} --meta_time_out ${meta_time_out}   --sql_dialect ${sql_dialect}

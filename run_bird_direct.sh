@@ -35,7 +35,7 @@ case "${DATASET,,}" in
     ;;
   mini_dev|minidev)
     mode=mini_dev
-    DATASET_DIR="${DATASET_DIR:-../datasets/bird/MINIDEV}"
+    DATASET_DIR="${DATASET_DIR:-../datasets/bird/minidev}"
     EVAL_PATH="${EVAL_PATH:-$DATASET_DIR/mini_dev_sqlite.json}"
     ;;
   *)

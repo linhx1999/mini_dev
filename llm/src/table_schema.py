@@ -1,6 +1,4 @@
 import sqlite3
-import pymysql
-import psycopg2
 
 db_table_map = {
     "debit_card_specializing": [
@@ -158,6 +156,8 @@ def generate_schema_prompt_sqlite(db_path, num_rows=None):
 
 
 def connect_mysql():
+    import pymysql
+
     # Open database connection
     # Connect to the database"
     db = pymysql.connect(
@@ -227,6 +227,8 @@ def generate_schema_prompt_mysql(db_path):
 
 
 def connect_postgresql():
+    import psycopg2
+
     # Open database connection
     # Connect to the database
     db = psycopg2.connect(

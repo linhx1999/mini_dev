@@ -13,8 +13,11 @@ meta_time_out=30.0
 # predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run01/predict_mini_dev_Qwen3-8B_SQLite.json'
 # predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run02/predict_mini_dev_Qwen3-8B_SQLite.json'
 # predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run03/predict_mini_dev_Qwen3-8B_SQLite.json'
-predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run04/predict_mini_dev_Qwen3-8B_SQLite.json'
+# predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run04/predict_mini_dev_Qwen3-8B_SQLite.json'
 # predicted_sql_path='exp_result/direct_bird_minidev_Qwen3-8B_with_evidence_temp0.6_run05/predict_mini_dev_Qwen3-8B_SQLite.json'
+# predicted_sql_path='/root/autodl-tmp/workspace/master_thesis/AutoLink/outputs/autolink_bird_MINIDEV_Qwen3-8B_main_temp0.6_run01/predict_dev.json'
+# predicted_sql_path='/root/autodl-tmp/workspace/master_thesis/AutoLink/outputs/autolink_bird_minidev_Qwen3-8B_main_temp0.6_run01/predict_dev.json'
+# predicted_sql_path='/root/autodl-tmp/workspace/master_thesis/AutoLink/outputs/autolink_bird_minidev_Qwen3-8B_main_temp0.6_run02/predict_dev.json'
 
 sql_dialect="SQLite" # ONLY Modify this
 # sql_dialect="PostgreSQL" # ONLY Modify this
